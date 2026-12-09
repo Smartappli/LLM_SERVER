@@ -1,6 +1,6 @@
 # LLM_SERVER
 
-A production-ready **llama-cpp-python** server packaged with Docker images for multiple compute backends:
+LLM_SERVER runs GGUF language models behind a **llama-cpp-python** HTTP API. The Docker images target these compute backends:
 
 - **CPU** (OpenBLAS)
 - **CUDA** (NVIDIA GPU)
@@ -8,6 +8,8 @@ A production-ready **llama-cpp-python** server packaged with Docker images for m
 - **ROCm** (AMD GPU, experimental)
 - **Vulkan** (cross-vendor GPU, experimental)
 - **OpenCL** (cross-vendor GPU, experimental)
+
+To try a model locally, start with the CPU image or choose the image for your GPU. The server reads model files mounted at `/models` and serves requests on port 8008. The optional Django interface on port 8010 helps you find and download models. Check that the GGUF filename in your backend configuration matches the file you place in the volume. [CPU configuration](Docker/cpu/config-cpu.json)
 
 This repository includes:
 
@@ -291,3 +293,7 @@ UI safety notes:
 - downloads/discovery are processed in background jobs (non-blocking HTTP request cycle);
 - each job has a status (`queued`, `running`, `done`, `failed`) visible on the page;
 - `output_dir` is sanitized server-side and restricted under `<repo>/model_downloads`.
+
+## License
+
+The original server configuration, scripts and interface in this repository are licensed under AGPL-3.0-only. Model weights, container base images and third-party libraries have their own licenses. Check the original model card before downloading or redistributing weights. [Project license](LICENSE)
